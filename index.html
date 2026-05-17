@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asymptotes Press — Sample Store</title>
+    <meta
+      name="description"
+      content="A colorful sample storefront for independent publishing with previews, cart, and checkout flow."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <div>
+          <p>Asymptotes Press</p>
+          <small>Independent publishing marketplace</small>
+        </div>
+      </div>
+      <nav>
+        <a href="#catalog">Catalog</a>
+        <a href="#process">How it works</a>
+        <button class="ghost-button" id="cart-button" aria-label="Open cart">
+          Cart <span id="cart-count">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Curated digital samples for modern independent publishing</p>
+          <h1>Sell beautiful sample books with a storefront that feels alive.</h1>
+          <p class="lede">
+            Built for small publishers, zine makers, and solo authors who want a sleek
+            Etsy-style experience with immersive previews, instant checkout, and a
+            scalable product catalog.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#catalog">Browse samples</a>
+            <button class="secondary-button" id="open-featured">Preview featured sample</button>
+          </div>
+          <div class="stats">
+            <div><strong>4</strong><span>sample packs</span></div>
+            <div><strong>2–5</strong><span>pages each</span></div>
+            <div><strong>Instant</strong><span>digital delivery</span></div>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-glow"></div>
+          <div class="hero-card">
+            <p>Featured this week</p>
+            <h2>Dream Archive Vol. 02</h2>
+            <ul>
+              <li>5-page preview</li>
+              <li>Custom typography</li>
+              <li>Print-ready PDF delivery</li>
+            </ul>
+            <button class="primary-button" data-preview="dream-archive">View sample</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="catalog">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Catalog</p>
+            <h2>Four sample packs, each with real preview pages.</h2>
+          </div>
+          <p>
+            Every listing includes a mini page viewer, pricing, and a direct purchase flow
+            that can later connect to Stripe, Shopify, Gumroad, or your own backend.
+          </p>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </section>
+
+      <section class="section process" id="process">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">How it scales</p>
+            <h2>Designed like a marketplace, structured like a product system.</h2>
+          </div>
+        </div>
+
+        <div class="process-grid">
+          <article>
+            <h3>1. Publish a sample</h3>
+            <p>
+              Add a new title, price, cover image, page count, and page previews. The
+              storefront automatically renders a polished listing card and detail view.
+            </p>
+          </article>
+          <article>
+            <h3>2. Convert interest to checkout</h3>
+            <p>
+              Shoppers can preview pages, add multiple samples to a cart, and proceed to a
+              checkout panel optimized for digital product sales.
+            </p>
+          </article>
+          <article>
+            <h3>3. Wire in fulfillment later</h3>
+            <p>
+              Swap the demo checkout for real payments and automated delivery when you’re
+              ready to launch at scale.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">Your cart</p>
+          <h2>Ready to purchase</h2>
+        </div>
+        <button class="icon-button" id="close-cart" aria-label="Close cart">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-summary">
+        <div>
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">$0.00</strong>
+        </div>
+        <div>
+          <span>Instant download</span>
+          <strong>Included</strong>
+        </div>
+      </div>
+      <button class="primary-button wide" id="checkout-button">Checkout</button>
+    </aside>
+
+    <div class="overlay" id="overlay" hidden></div>
+
+    <section class="preview-modal" id="preview-modal" aria-hidden="true" aria-label="Sample preview">
+      <div class="modal-shell">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow" id="preview-label">Sample preview</p>
+            <h2 id="preview-title">Title</h2>
+          </div>
+          <button class="icon-button" id="close-preview" aria-label="Close preview">×</button>
+        </div>
+        <div class="preview-meta">
+          <div id="preview-price"></div>
+          <div id="preview-pages"></div>
+          <button class="secondary-button" id="preview-add-to-cart">Add to cart</button>
+        </div>
+        <div class="page-tabs" id="page-tabs"></div>
+        <div class="page-viewer">
+          <div class="page-card">
+            <div class="page-card-top">
+              <span id="page-number">Page 1</span>
+              <span id="page-theme"></span>
+            </div>
+            <h3 id="page-heading"></h3>
+            <p id="page-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="checkout-modal" id="checkout-modal" aria-hidden="true" aria-label="Checkout">
+      <div class="modal-shell checkout-shell">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Secure checkout</p>
+            <h2>Complete your order</h2>
+          </div>
+          <button class="icon-button" id="close-checkout" aria-label="Close checkout">×</button>
+        </div>
+        <div class="checkout-grid">
+          <form id="checkout-form" class="checkout-form">
+            <label>
+              Email
+              <input type="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              Full name
+              <input type="text" placeholder="Avery Publisher" required />
+            </label>
+            <label>
+              Payment details
+              <input type="text" placeholder="Card number • Demo only" required />
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" checked />
+              <span>Send me launch updates and new sample drops</span>
+            </label>
+            <button class="primary-button wide" type="submit">Purchase now</button>
+          </form>
+          <div class="order-summary">
+            <h3>Order summary</h3>
+            <div id="checkout-items"></div>
+            <div class="summary-line">
+              <span>Total</span>
+              <strong id="checkout-total">$0.00</strong>
+            </div>
+            <p class="fine-print">
+              Demo checkout only. Hook this panel to a real payment provider when ready.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
